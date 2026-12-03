@@ -11,18 +11,19 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
   const image = project.image;
 
   return (
-    <div className="animate-fade-in flex flex-col gap-6 w-full font-styled text-[1.05rem]">
+    <div className="project-detail animate-fade-in flex flex-col gap-6 w-full">
       {/* Back button */}
       <button
         onClick={onBack}
-        className="flex items-center gap-2 text-muted-foreground hover:translate-x-1 hover:text-[#E63360] duration-200 transition-all w-fit text-[1.2rem] cursor-pointer"
+        type="button"
+        className="project-link w-fit"
       >
-        <ArrowLeft className="w-4.5 h-4.5" />
+        <ArrowLeft size={16} />
         Voltar
       </button>
 
       {/* Project header */}
-      <h2 className="text-foreground text-[1.5rem]">{project.name}</h2>
+      <h2 className="detail-heading">{project.name}</h2>
 
       {/* Image */}
       {image && (
@@ -37,20 +38,20 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
       )}
 
       {/* Description */}
-      <p className="text-muted-foreground text-[1.2rem] leading-5 max-w-lg">
+      <p className="text-muted-foreground">
         {project.description}
       </p>
 
       {/* Features */}
       <div className="flex flex-col gap-1.5">
-        <span className="text-foreground text-[1.2rem]">Detalhes:</span>
+        <h3 className="stack-caption">Detalhes:</h3>
         <ul className="flex flex-col gap-1">
           {project.featuresAndDetails.map((feature) => (
             <li
               key={feature}
-              className="text-muted-foreground flex items-center gap-2"
+              className="text-muted-foreground flex items-start gap-2"
             >
-              <span className="w-1 h-1 bg-primary inline-block" />
+              <span className="tag-square mt-2 bg-primary" aria-hidden="true" />
               {feature}
             </li>
           ))}
@@ -62,9 +63,9 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="text-[1rem]  text-foreground border border-border px-2 py-0.5 flex items-center gap-1"
+            className="tag"
           >
-            <span className="w-1 h-1 bg-white inline-block" />
+            <span className="tag-square" aria-hidden="true" />
             {tag}
           </span>
         ))}
@@ -78,7 +79,7 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="project-link flex items-center gap-1.5 text-[1rem] border border-border px-3 py-1.5"
+            className="project-link"
           >
             {linkIcons[link.name]}
             {link.name}

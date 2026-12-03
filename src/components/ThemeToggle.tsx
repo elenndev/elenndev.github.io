@@ -1,47 +1,39 @@
 import { useEffect, useState } from "react";
 
 export default function ThemeToggle() {
-  const [darkMode, setDarkMode] = useState(true);
-
-  useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    try {
+      const saved = localStorage.getItem("portfolio-theme");
+      if (saved === "dark" || saved === "light") return saved;
+    } catch {
+      // The theme remains usable when browser storage is disabled.
     }
-  }, [darkMode]);
-
-  function toggleTheme() {
-    setDarkMode(!darkMode);
-  }
-
+    return window.matchMedia?.("(prefers-color-scheme: light)").matches
+      ? "light"
+      : "dark";
+  });
 
   useEffect(() => {
-    !window.matchMedia("(prefers-color-scheme: dark)").matches && toggleTheme()
-  }, []);
-
+    document.documentElement.dataset.theme = theme;
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem("portfolio-theme", theme);
+    } catch {
+      // Storage is optional; the selected theme still applies for this visit.
+    }
+  }, [theme]);
 
   return (
-    <div className="flex justify-center items-center">
-      <div
-        className={`relative rounded-full w-12 h-6 transition duration-200 ease-linear bg-secondary`}
-      >
-        <label
-          htmlFor="toggle"
-          className={`absolute top-0 left-0 mb-0 w-6 h-6 rounded-full border-2 border-secondary bg-body transition-transform duration-100 ease-linear cursor-pointer
-            ${darkMode ? "translate-x-full" : "translate-x-0"}`}
-          onClick={toggleTheme}
-        ></label>
-        <input
-          type="checkbox"
-          id="toggle"
-          name="toggle"
-          className="appearance-none w-full h-full active:outline-none focus:outline-none"
-          checked={darkMode}
-          onChange={toggleTheme}
-        />
-      </div>
-    </div>
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-label={`Ativar tema ${theme === "dark" ? "claro" : "escuro"}`}
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+    >
+      <span className="theme-swatch" aria-hidden="true" />
+      <span>TEMA: {theme === "dark" ? "ESCURO" : "CLARO"}</span>
+      <span aria-hidden="true">↗</span>
+    </button>
   );
 }
 

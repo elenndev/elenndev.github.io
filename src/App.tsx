@@ -3,6 +3,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import CircleRing from "./components/CircleRing";
 import SectionContent from "./components/ui/SectionContent";
 import GraphNav from "./components/GraphNav";
+import ThemeToggle from "./components/ThemeToggle";
 
 const sections = ["sobre", "experiencia", "projetos"];
 
@@ -72,10 +73,18 @@ export const App = () => {
     };
   }, [changeSection]);
   return (
-    <main className="min-h-screen bg-background flex flex-col">
-      <div className="flex-1 flex flex-col md:flex-row items-start justify-between max-w-6xl mx-auto w-full px-6 py-10 lg:px-8 lg:py-16 gap-8 lg:gap-12 relative md:pt-32 lg:pt-20">
-        {/* Graph navigation - top on mobile, right on desktop */}
-        <div className="flex flex-col items-center gap-0 self-center md:self-start w-full md:w-auto order-first md:order-last">
+    <main className="portfolio-shell">
+      <a href="#section-content" className="skip-link">Pular para o conteúdo</a>
+      <header className="utility-header">
+        <a className="site-id" href="/" aria-label="Elenndev, início">
+          <span className="pixel-mark" aria-hidden="true">✳</span>
+          <span>ELENNDEV<span className="utility-subtitle">PORTFÓLIO / DESENVOLVIMENTO</span></span>
+        </a>
+        <ThemeToggle />
+      </header>
+      <div className="workspace">
+        <div className="navigation-panel">
+          <div className="panel-caption"><span>MAPA DE NAVEGAÇÃO</span><span>[ N ]</span></div>
           <GraphNav
             activeSection={activeSection}
             onSectionChange={setActiveSection}
@@ -83,40 +92,37 @@ export const App = () => {
           />
         </div>
 
-        {/* Left content */}
-        <div className="flex-1 flex flex-col gap-6 lg:gap-8 w-full order-last md:order-first">
-          <div className="flex items-center gap-6">
-            <div className="md:hidden shrink-0">
-              <CircleRing />
-            </div>
-            <span>
-              <h1 className="font-displayb font-styled text-4xlb text-[4.5rem] lg:text-6xlb text-foreground tracking-tight">
-                Elenndev
-              </h1>
-              <h2 className="font-displayb font-styled text-4xlb text-[1.5rem] lg:text-6xlb text-foreground tracking-tight">
-                Desenvolvedora FullStack Júnior
-              </h2>
-            </span>
+        <div className="content-panel">
+          <div className="identity">
+            <p className="eyebrow"><span className="status-square" /> CÓDIGO, PESSOAS & POSSIBILIDADES</p>
+            <h1>Elenndev<span className="wordmark-dot">.</span></h1>
+            <p className="identity-role">Desenvolvedora FullStack Júnior</p>
+            <div className="identity-rule" aria-hidden="true"><span>DEV / PORTFÓLIO PESSOAL</span><span>[ EL ]</span></div>
           </div>
-
-          <SectionContent activeSection={activeSection} />
+          <section id="section-content" tabIndex={-1} aria-label="Conteúdo da seção">
+            <SectionContent activeSection={activeSection} />
+          </section>
         </div>
       </div>
 
-      {/* Bottom arrow indicator */}
+      <footer className="workspace-footer">
+        <span className="footer-index">0{sections.indexOf(activeSection) + 1} / 03 <span>— {activeSection === "experiencia" ? "EXPERIÊNCIA" : activeSection.toUpperCase()}</span></span>
       <button
+        type="button"
+        aria-label={activeSection === "projetos" ? "Seção anterior" : "Próxima seção"}
         onClick={() => {
           const isLast = activeSection === sections[sections.length - 1];
           changeSection(isLast ? -1 : 1);
         }}
-        className="pb-6 pt-2 flex justify-center w-full text-muted-foreground hover:text-[#E63360] transition-colors cursor-pointer"
+        className="section-step"
       >
         {activeSection === sections[sections.length - 1] ? (
-          <ChevronUp className="w-6 h-6 animate-bounce" />
+          <><span>SEÇÃO ANTERIOR</span><ChevronUp size={16} /></>
         ) : (
-          <ChevronDown className="w-6 h-6 animate-bounce" />
+          <><span>PRÓXIMA SEÇÃO</span><ChevronDown size={16} /></>
         )}
       </button>
+      </footer>
     </main>
   );
 };

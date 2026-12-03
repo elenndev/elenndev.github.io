@@ -7,31 +7,33 @@ interface ProjectCardProps {
 
 const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
   return (
-    <div
+    <button
+      type="button"
+      aria-label={`Abrir projeto: ${project.name}`}
       onClick={onClick}
-      id="project-card"
-      className="border border-border bg-card w-full max-w-xs cursor-pointer transition-colors duration-300 font-styled text-[1.05rem]"
+      className="project-card"
     >
-      <div className="px-3 py-2 border-b border-border text-center bg-[#D6D4D1]">
-        <span className="text-black">{project.name}</span>
-      </div>
-      <div className="px-3 py-3 flex flex-col gap-3 text-[1.2rem]">
-        <p className="text-muted-foreground leading-5">
+      <span className="card-heading">
+        <span>{project.name}</span><span aria-hidden="true">↗</span>
+      </span>
+      <span className="card-body">
+        <span className="text-muted-foreground">
           {project.shortDescription}
-        </p>
-        <div className="flex gap-2 flex-wrap">
+        </span>
+        <span className="flex gap-2 flex-wrap">
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="tag text-[1rem]  text-foreground border border-border px-2 py-0.5 flex items-center gap-1"
+              className="tag"
             >
-              <span className="tag square w-1.5 h-1.5 bg-white inline-block text-[18rem]" />
+              <span className="tag-square" aria-hidden="true" />
               {tag}
             </span>
           ))}
-        </div>
-      </div>
-    </div>
+        </span>
+        <span className="card-action">VER PROJETO <span aria-hidden="true">→</span></span>
+      </span>
+    </button>
   );
 };
 

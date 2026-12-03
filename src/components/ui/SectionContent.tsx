@@ -54,12 +54,17 @@ const SectionContent = ({ activeSection }: SectionContentProps) => {
   }
 
   return (
-    <div key={activeSection} className="animate-fade-in flex flex-col gap-6">
-      <p className="text-[1.25rem] leading-relaxed text-muted-foreground font-styled max-w-[44rem]">
+    <div key={activeSection} className="section-content animate-fade-in">
+      <div className="section-heading">
+        <h2><span aria-hidden="true">/ </span>{section.title}</h2>
+        <span className="section-code" aria-hidden="true">{activeSection === "sobre" ? "01" : activeSection === "experiencia" ? "02" : "03"}</span>
+      </div>
+      <p className="section-description">
         {section.text}
       </p>
 
-      <div className="flex gap-3 flex-wrap justify-center md:justify-start">
+      {activeSection === "sobre" && <p className="stack-caption">FERRAMENTAS & TECNOLOGIAS <span aria-hidden="true">↓</span></p>}
+      <div className={`section-cards ${activeSection === "sobre" ? "skill-grid" : ""}`}>
         {activeSection === "sobre" &&
           stacks.map((stack) => <SkillCard key={stack} name={stack} />)}
 

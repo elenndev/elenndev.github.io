@@ -7,24 +7,22 @@ interface ExperienceCardProps {
 
 const ExperienceCard = ({ experience }: ExperienceCardProps) => {
   return (
-    <div className="w-full max-w-sm font-styled">
+    <article className="experience-card">
       {/* Header - lighter bg */}
-      <div className="py-2 pl-3 bg-[#D6D4D1]">
-        <span className="text-black text-[1.2rem]">
-          {experience.name} - {experience.date}
-        </span>
-        <div className="flex items-center gap-1 mt-1 ml-4">
-          <span className="w-1.25 h-1.25 bg-black inline-block opacity-80" />
-          <span className="text-black text-[1.2rem]">{experience.role}</span>
+      <div className="experience-heading">
+        <div className="experience-title"><h3>{experience.name}</h3><span>{experience.date}</span></div>
+        <div className="experience-role">
+          <span className="tag-square" aria-hidden="true" />
+          <span>{experience.role}</span>
         </div>
       </div>
       {/* Body - darker bg */}
-      <div className="px-6 py-3 bg-background border border-border">
+      <div className="card-body">
         {(experience?.links || experience?.badge) && (
           <div className="flex gap-2 flex-wrap mb-1">
             {experience?.badge && (
-              <span className="tag text-[1rem] color-muted-foreground border border-border px-2 py-0.5 flex items-center gap-1">
-                <span className="tag square w-1.5 h-1.5 bg-muted-foreground inline-block text-[18rem]" />
+              <span className="tag">
+                <span className="tag-square" aria-hidden="true" />
                 {experience.badge}
               </span>
             )}
@@ -36,7 +34,7 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="project-link flex items-center color-muted-foreground gap-1.5 text-[1rem] border border-border px-3 py-1.5"
+                    className="project-link"
                   >
                     {linkIcons[link.name]}
                     {link.name}
@@ -47,11 +45,11 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
           </div>
         )}
 
-        <p className="text-muted-foreground text-[1.2rem] leading-5">
+        <p className="text-muted-foreground">
           {experience.description}
         </p>
       </div>
-    </div>
+    </article>
   );
 };
 
