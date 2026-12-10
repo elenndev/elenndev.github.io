@@ -19,7 +19,7 @@ Design analysis was also reviewed with the Antigravity agent using its screensho
 - No pure black/white in interface chrome. Preserve original project imagery.
 - Zero border radius on rectangular controls/panels; circles are permitted for the radar.
 - No drop shadows, gradients or glass effects. Separation comes from rules and tonal surfaces.
-- Spacing: 4px base; 16–32px panel spacing; 24–48px container inset; max workspace width 1240px.
+- Spacing: 4px base; 24px content stacks; fluid 32–72px horizontal gutters and 28–80px outer insets; max shell width 1680px.
 
 ## Typography
 - JetBrains Mono for body, controls and metadata; local monospace fallback when fonts are unavailable.
@@ -29,9 +29,9 @@ Design analysis was also reviewed with the Antigravity agent using its screensho
 
 ## Structure
 1. Utility header: personal identifier, portfolio label, accessible square theme button.
-2. Desktop workspace: left content panel (approximately 65%) and right graph rail (approximately 35%), separated by a hairline rule.
-3. Left panel: indexed identity header, role, active section label, existing section copy and cards. Use framed technology cells and structured experience/project panels.
-4. Right panel: small navigation caption, large concentric radar with circular text, graph spine with square junctions, three section buttons and an independent CV download node.
+2. Desktop workspace: inspo6-inspired orbital composition, with a centered identity band above a three-column grid. A 240–360px radar/navigation hub anchors the middle; text and cards occupy flanking tracks with fluid gutters rather than one crowded pane.
+3. Left flank: indexed section heading and original prose, then first experience or first two projects. Right flank: technologies, remaining experiences or remaining projects. Offset the left by 52px and right by 76px for a deliberate editorial rhythm; do not stretch the prose across the viewport.
+4. Central figure: concentric radar with circular type, connected graph spine, three section buttons and independent CV download. Project detail retains the same figure, with title/image on the left and description/features/links on the right.
 5. Footer: current section index and accessible next/previous control.
 
 ## Interaction and accessibility
@@ -43,7 +43,8 @@ Design analysis was also reviewed with the Antigravity agent using its screensho
 
 ## Responsive rules
 - Under 768px: identity then compact horizontal graph, followed by content. Hide the large radar to avoid consuming the first screen; keep every section and CV reachable.
-- Desktop: vertical graph with a connected radar above it; sidebar does not overlap the content.
+- 768–1023px: centered identity above a horizontal hub (180px radar beside a two-column navigation graph). Two equal content tracks below share a baseline, with a 40px gutter and 36px outer insets. Hide decorative Roman prefixes at compact breakpoints so rearranged zones do not imply an incorrect reading order.
+- From 1024px: vertical graph below the central radar, with flanking content clear of the hub. No overlay positioning for content. Section wrappers use display:contents; the skip link targets the boxed, focusable section heading.
 - Cards wrap within available width; no fixed minimum widths that overflow a 320px viewport.
 - Theme toggle, graph buttons and footer control have at least 44px touch targets.
 
@@ -52,3 +53,8 @@ Design analysis was also reviewed with the Antigravity agent using its screensho
 - Tests exercise theme switching/persistence, graph selection and keyboard-accessible project details.
 - Browser checks cover desktop and mobile widths, both themes, no horizontal overflow and the project/back flow.
 - No deployment, git operations or modifications to portfolio facts/data.
+
+## inspo6 composition update
+- Antigravity analyzed `.local/inspos/inspo6.jpg` with its screenshot-spec workflow. Observed: central framed figure, indexed monospace text on four sides, narrow measures and generous negative space. The proposed responsive breakpoints are adaptations, not properties observed in the single reference image.
+- Keep the existing radar rather than importing the reference artwork or copying its literal black/white colors. Put the identity above, narrative left, tools/cards right, with graph nodes descending beneath the figure.
+- Verify 320/390/768/1024/1440px in both themes: no horizontal overflow, three distinct non-overlapping tracks on desktop, two content tracks on medium, stacked mobile order, and every card retained exactly once. Native Enter must still open projects and return to the list.

@@ -74,7 +74,7 @@ export const App = () => {
   }, [changeSection]);
   return (
     <main className="portfolio-shell">
-      <a href="#section-content" className="skip-link">Pular para o conteúdo</a>
+      <a href="#section-heading" className="skip-link">Pular para o conteúdo</a>
       <header className="utility-header">
         <a className="site-id" href="/" aria-label="Elenndev, início">
           <span className="pixel-mark" aria-hidden="true">✳</span>
@@ -84,7 +84,7 @@ export const App = () => {
       </header>
       <div className="workspace">
         <div className="navigation-panel">
-          <div className="panel-caption"><span>MAPA DE NAVEGAÇÃO</span><span>[ N ]</span></div>
+          <div className="panel-caption"><span><span className="orbital-marker">II. / </span>IDEIAS EM ÓRBITA</span><span>[ N ]</span></div>
           <GraphNav
             activeSection={activeSection}
             onSectionChange={setActiveSection}

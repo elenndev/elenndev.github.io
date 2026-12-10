@@ -1,7 +1,16 @@
 import "@testing-library/jest-dom";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { App } from "./App";
 import { projects } from "./data";
+
+test("the orbital layout keeps technologies in a separate labeled content region", () => {
+  render(<App />);
+
+  const tools = screen.getByRole("region", { name: "Ferramentas e tecnologias" });
+  expect(within(tools).getByText("TypeScript")).toBeInTheDocument();
+  expect(within(tools).getByText("Next.js")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /sobre mim/i })).toBeInTheDocument();
+});
 
 test("graph navigation exposes the active section and opens keyboard-accessible project details", () => {
   render(<App />);
@@ -13,6 +22,9 @@ test("graph navigation exposes the active section and opens keyboard-accessible 
   expect(screen.getByRole("button", { name: /projetos/i })).toHaveAttribute("aria-current", "page");
   fireEvent.click(screen.getByRole("button", { name: new RegExp(`Abrir projeto: ${projects[0].name}`) }));
   expect(screen.getByRole("heading", { name: projects[0].name })).toBeInTheDocument();
+  const details = screen.getByRole("region", { name: "Sobre o projeto" });
+  expect(within(details).getByText(projects[0].description)).toBeInTheDocument();
+  expect(within(details).getByText(projects[0].featuresAndDetails[0])).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
   expect(screen.getByRole("button", { name: new RegExp(`Abrir projeto: ${projects[0].name}`) })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /experiência/i }));

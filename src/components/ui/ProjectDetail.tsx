@@ -11,7 +11,8 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
   const image = project.image;
 
   return (
-    <div className="project-detail animate-fade-in flex flex-col gap-6 w-full">
+    <div className="project-detail">
+      <div className="orbital-left animate-fade-in">
       {/* Back button */}
       <button
         onClick={onBack}
@@ -23,7 +24,7 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
       </button>
 
       {/* Project header */}
-      <h2 className="detail-heading">{project.name}</h2>
+      <h2 id="section-heading" tabIndex={-1} className="detail-heading">{project.name}</h2>
 
       {/* Image */}
       {image && (
@@ -37,6 +38,9 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
         </div>
       )}
 
+      </div>
+      <section className="orbital-right animate-fade-in" aria-label="Sobre o projeto">
+      <p className="orbital-index" aria-hidden="true"><span className="orbital-marker">III. / </span>SOBRE O PROJETO</p>
       {/* Description */}
       <p className="text-muted-foreground">
         {project.description}
@@ -86,6 +90,7 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
           </a>
         ))}
       </div>
+      </section>
     </div>
   );
 };
