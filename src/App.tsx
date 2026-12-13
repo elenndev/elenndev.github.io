@@ -6,6 +6,10 @@ import ScrollTopBottomButton from "./components/ScrollTopBottomButton";
 
 const sections = ["sobre", "experiencia", "projetos"];
 
+// Elementos que mudam de lugar na troca de seção (radar e coluna direita)
+// e ganham uma transição FLIP de deslize no desktop.
+const FLIP_SELECTORS = [".graph-visual", ".orbital-right"];
+
 export const App = () => {
   const [activeSection, setActiveSection] = useState("sobre");
   const cooldownRef = useRef(false);
@@ -30,10 +34,40 @@ export const App = () => {
   // Clique na navegação (radar): troca a seção e rola até centralizar o
   // título da seção clicada na viewport.
   const handleSectionChange = useCallback((section: string) => {
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const wideLayout = window.matchMedia?.("(min-width: 1024px)").matches;
+
+    // FLIP: captura a posição atual do radar/coluna antes da troca de layout
+    // para deslizarem até o novo lugar em vez de "teleportarem".
+    const rects = new Map<string, { x: number; y: number }>();
+    if (!reduceMotion && wideLayout) {
+      FLIP_SELECTORS.forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (el) {
+          const r = el.getBoundingClientRect();
+          rects.set(sel, { x: r.x, y: r.y });
+        }
+      });
+    }
+
     setActiveSection(section);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
-        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        rects.forEach((old, sel) => {
+          const el = document.querySelector(sel) as HTMLElement | null;
+          if (!el) return;
+          const r = el.getBoundingClientRect();
+          const dx = old.x - r.x;
+          const dy = old.y - r.y;
+          if (!dx && !dy) return;
+          el.style.animation = "none";
+          el.style.transition = "none";
+          el.style.transform = `translate(${dx}px, ${dy}px)`;
+          void el.offsetHeight;
+          el.style.transition = "transform .32s ease-out";
+          el.style.transform = "";
+        });
+
         document.getElementById("section-heading")?.scrollIntoView?.({
           behavior: reduceMotion ? "auto" : "smooth",
           block: "center",
