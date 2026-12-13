@@ -1,27 +1,38 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { IProject } from "../../data";
 import { linkIcons } from "./LinksIcons";
 
 interface ProjectDetailProps {
   project: IProject;
   onBack: () => void;
+  onNext: () => void;
 }
 
-const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
+const ProjectDetail = ({ project, onBack, onNext }: ProjectDetailProps) => {
   const image = project.image;
 
   return (
     <div className="project-detail">
       <div className="orbital-left animate-enter-left">
-      {/* Back button */}
-      <button
-        onClick={onBack}
-        type="button"
-        className="project-link w-fit"
-      >
-        <ArrowLeft size={16} />
-        Voltar
-      </button>
+      {/* Back / next project */}
+      <div className="flex gap-3 flex-wrap">
+        <button
+          onClick={onBack}
+          type="button"
+          className="project-link w-fit"
+        >
+          <ArrowLeft size={16} />
+          Voltar
+        </button>
+        <button
+          onClick={onNext}
+          type="button"
+          className="project-link w-fit"
+        >
+          Próximo projeto
+          <ArrowRight size={16} />
+        </button>
+      </div>
 
       {/* Project header */}
       <h2 id="section-heading" tabIndex={-1} className="detail-heading">{project.name}</h2>

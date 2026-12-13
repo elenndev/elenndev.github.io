@@ -25,6 +25,8 @@ test("graph navigation exposes the active section and opens keyboard-accessible 
   const details = screen.getByRole("region", { name: "Detalhes do projeto" });
   expect(screen.getByText(projects[0].description)).toBeInTheDocument();
   expect(within(details).getByText(projects[0].featuresAndDetails[0])).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /próximo projeto/i }));
+  expect(screen.getByRole("heading", { name: projects[1].name })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /voltar/i }));
   expect(screen.getByRole("button", { name: new RegExp(`Abrir projeto: ${projects[0].name}`) })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /experiência/i }));

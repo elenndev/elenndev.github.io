@@ -44,12 +44,29 @@ const SectionContent = ({ activeSection, navSlot }: SectionContentProps) => {
     setSelectedProject(null);
   }
 
+  const handleNextProject = () => {
+    if (!selectedProject) return;
+    const index = projects.findIndex((p) => p === selectedProject);
+    setSelectedProject(projects[(index + 1) % projects.length]);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("section-heading")?.scrollIntoView?.({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      });
+    });
+  };
+
   // Show project detail view
   if (activeSection === "projetos" && selectedProject) {
     return (
       <ProjectDetail
+        key={selectedProject.name}
         project={selectedProject}
         onBack={() => setSelectedProject(null)}
+        onNext={handleNextProject}
       />
     );
   }
