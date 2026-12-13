@@ -24,7 +24,7 @@ const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
         </g>
         <circle cx="140" cy="140" r="24" className="radar-core" />
         <text x="140" y="145" textAnchor="middle" className="radar-core-text">
-          EL
+          {"</>"}
         </text>
       </svg>
       <div className="radar-nodes">

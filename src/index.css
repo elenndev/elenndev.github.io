@@ -93,7 +93,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .radar-svg { display: block; width: 100%; }
 .radar-crosshair { opacity: .25; }
 .radar-core { fill: hsl(var(--card)); stroke: hsl(var(--foreground)); stroke-width: 1; }
-.radar-core-text { fill: hsl(var(--foreground)); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 2px; }
+.radar-core-text { fill: hsl(var(--foreground)); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .5px; }
 .radar-nodes { position: absolute; inset: 0; }
 .radar-node { position: absolute; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 11px; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); color: hsl(var(--muted-foreground)); font-family: "JetBrains Mono", monospace; font-size: 11px; white-space: nowrap; transition: color .15s, border-color .15s, background-color .15s; }
 .radar-node:hover { color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
@@ -101,8 +101,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .radar-node--right { left: 86%; top: 72%; transform: translate(-78%, -50%); }
 .radar-node--left { left: 14%; top: 72%; transform: translate(-22%, -50%); }
 .radar-node-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; flex-shrink: 0; }
-.radar-node-active { color: hsl(var(--primary)); border-color: hsl(var(--primary)); background: hsl(var(--primary) / .08); }
-.radar-node-active .radar-node-dot { background: hsl(var(--primary)); border-color: hsl(var(--primary)); animation: radar-node-pulse .3s ease-out; }
+.radar-node-active { color: hsl(var(--background)); border-color: hsl(var(--primary)); background: hsl(var(--primary)); }
+.radar-node-active:hover { color: hsl(var(--background)); }
+.radar-node-active .radar-node-dot { background: hsl(var(--background)); border-color: hsl(var(--background)); animation: radar-node-pulse .3s ease-out; }
 @keyframes radar-node-pulse { 0% { transform: scale(.5); } 55% { transform: scale(1.7); } 100% { transform: scale(1); } }
 .radar-dashed-ring { transform-box: fill-box; transform-origin: center; animation: radar-ring-spin 90s linear infinite; }
 @keyframes radar-ring-spin { to { transform: rotate(360deg); } }
