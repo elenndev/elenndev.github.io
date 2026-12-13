@@ -16,7 +16,7 @@ const GraphNav = ({ activeSection, onSectionChange, subNodeLabel }: GraphNavProp
       </div>
       <a className="cv-link" href={cv} download>
         <Download size={14} aria-hidden="true" />
-        Baixar CV (PDF)
+        Baixar CV
       </a>
     </nav>
   );
