@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import SkillCard from "././SkillCard";
 import ExperienceCard from "././ExperienceCard";
 import ProjectCard from "././ProjectCard";
@@ -7,6 +7,7 @@ import { experiences, type IProject, projects } from "../../data";
 
 interface SectionContentProps {
   activeSection: string;
+  navSlot?: ReactNode;
 }
 
 const stacks = [
@@ -34,7 +35,7 @@ const content: Record<string, { title: string; text: string }> = {
   },
 };
 
-const SectionContent = ({ activeSection }: SectionContentProps) => {
+const SectionContent = ({ activeSection, navSlot }: SectionContentProps) => {
   const section = content[activeSection];
   const [selectedProject, setSelectedProject] = useState<IProject | null>(null);
 
@@ -60,19 +61,17 @@ const SectionContent = ({ activeSection }: SectionContentProps) => {
           <h2 id="section-heading" tabIndex={-1}>{section.title}</h2>
         </div>
         <p className="section-description">{section.text}</p>
-        {activeSection === "experiencia" && <div className="section-cards">
-          {experiences.slice(0, 1).map((exp) => <ExperienceCard key={exp.name} experience={exp} />)}
-        </div>}
+        {activeSection === "experiencia" && navSlot}
         {activeSection === "projetos" && <div className="section-cards">
           {projects.slice(0, 2).map((project) => <ProjectCard key={project.name} project={project} onClick={() => setSelectedProject(project)} />)}
         </div>}
       </div>
 
-      <section className="orbital-right animate-enter-right" aria-label={activeSection === "sobre" ? "Ferramentas e tecnologias" : activeSection === "experiencia" ? "Outras experiências" : "Outros projetos"}>
+      <section className="orbital-right animate-enter-right" aria-label={activeSection === "sobre" ? "Ferramentas e tecnologias" : activeSection === "experiencia" ? "Experiências" : "Outros projetos"}>
         {activeSection === "sobre" && <h3 className="stack-caption">Tecnologias</h3>}
         <div className={`section-cards ${activeSection === "sobre" ? "skill-grid" : ""}`}>
           {activeSection === "sobre" && stacks.map((stack) => <SkillCard key={stack} name={stack} />)}
-          {activeSection === "experiencia" && experiences.slice(1).map((exp) => <ExperienceCard key={exp.name} experience={exp} />)}
+          {activeSection === "experiencia" && experiences.map((exp) => <ExperienceCard key={exp.name} experience={exp} />)}
           {activeSection === "projetos" && projects.slice(2).map((project) => <ProjectCard key={project.name} project={project} onClick={() => setSelectedProject(project)} />)}
         </div>
       </section>

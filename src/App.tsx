@@ -96,13 +96,15 @@ export const App = () => {
         </a>
         <ThemeToggle />
       </header>
-      <div className="workspace">
-        <div className="navigation-panel">
-          <GraphNav
-            activeSection={activeSection}
-            onSectionChange={handleSectionChange}
-          />
-        </div>
+      <div className={`workspace${activeSection === "experiencia" ? " workspace-experiencia" : ""}`}>
+        {activeSection !== "experiencia" && (
+          <div className="navigation-panel">
+            <GraphNav
+              activeSection={activeSection}
+              onSectionChange={handleSectionChange}
+            />
+          </div>
+        )}
 
         <div className="content-panel">
           <div className="identity">
@@ -110,7 +112,17 @@ export const App = () => {
             <p className="identity-role">Desenvolvedora FullStack Júnior — React, Node.js e TypeScript</p>
           </div>
           <section id="section-content" tabIndex={-1} aria-label="Conteúdo da seção">
-            <SectionContent activeSection={activeSection} />
+            <SectionContent
+              activeSection={activeSection}
+              navSlot={
+                activeSection === "experiencia" ? (
+                  <GraphNav
+                    activeSection={activeSection}
+                    onSectionChange={handleSectionChange}
+                  />
+                ) : undefined
+              }
+            />
           </section>
         </div>
       </div>
