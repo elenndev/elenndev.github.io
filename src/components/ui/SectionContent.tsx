@@ -55,7 +55,7 @@ const SectionContent = ({ activeSection }: SectionContentProps) => {
 
   return (
     <div key={activeSection} className={`section-content section-${activeSection}`}>
-      <div className="orbital-left animate-fade-in">
+      <div className="orbital-left animate-enter-left">
         <div className="section-heading">
           <h2 id="section-heading" tabIndex={-1}>{section.title}</h2>
         </div>
@@ -68,7 +68,7 @@ const SectionContent = ({ activeSection }: SectionContentProps) => {
         </div>}
       </div>
 
-      <section className="orbital-right animate-fade-in" aria-label={activeSection === "sobre" ? "Ferramentas e tecnologias" : activeSection === "experiencia" ? "Outras experiências" : "Outros projetos"}>
+      <section className="orbital-right animate-enter-right" aria-label={activeSection === "sobre" ? "Ferramentas e tecnologias" : activeSection === "experiencia" ? "Outras experiências" : "Outros projetos"}>
         {activeSection === "sobre" && <h3 className="stack-caption">Tecnologias</h3>}
         <div className={`section-cards ${activeSection === "sobre" ? "skill-grid" : ""}`}>
           {activeSection === "sobre" && stacks.map((stack) => <SkillCard key={stack} name={stack} />)}

@@ -15,7 +15,9 @@ const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
     >
       <span className="folder-face">
         {project.image && (
-          <img className="project-card-image" src={project.image} alt="" loading="lazy" />
+          <span className="project-card-media">
+            <img className="project-card-image" src={project.image} alt="" loading="lazy" />
+          </span>
         )}
         <span className="card-heading">
           <span>{project.name}</span>

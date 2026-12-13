@@ -18,7 +18,7 @@ const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
       <svg viewBox="0 0 280 280" className="radar-svg" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="0.8">
           <circle cx="140" cy="140" r="101" />
-          <circle cx="140" cy="140" r="87" strokeDasharray="1 5" />
+          <circle cx="140" cy="140" r="87" strokeDasharray="1 5" className="radar-dashed-ring" />
           <circle cx="140" cy="140" r="65" />
           <path d="M140 39v202M39 140h202" className="radar-crosshair" />
         </g>

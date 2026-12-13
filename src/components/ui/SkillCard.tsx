@@ -35,7 +35,7 @@ const SkillCard = ({ name }: SkillCardProps) => {
       <span className="skill-icon" aria-hidden="true">
         {Icon && <Icon size={20} />}
       </span>
-      <span>{name}</span>
+      <span className="skill-name-text">{name}</span>
     </div>
   );
 };

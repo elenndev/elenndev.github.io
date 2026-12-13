@@ -12,7 +12,7 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
 
   return (
     <div className="project-detail">
-      <div className="orbital-left animate-fade-in">
+      <div className="orbital-left animate-enter-left">
       {/* Back button */}
       <button
         onClick={onBack}
@@ -39,7 +39,7 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
       )}
 
       </div>
-      <section className="orbital-right animate-fade-in" aria-label="Sobre o projeto">
+      <section className="orbital-right animate-enter-right" aria-label="Sobre o projeto">
       {/* Description */}
       <p className="text-muted-foreground">
         {project.description}
