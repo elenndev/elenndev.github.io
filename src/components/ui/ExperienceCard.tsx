@@ -17,8 +17,23 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
         </div>
       </div>
       <div className="card-body">
+        <p className="text-muted-foreground">
+          {experience.description}
+        </p>
+
+        {experience.highlights && (
+          <ul className="experience-highlights">
+            {experience.highlights.map((highlight) => (
+              <li key={highlight}>
+                <span aria-hidden="true">—</span>
+                {highlight}
+              </li>
+            ))}
+          </ul>
+        )}
+
         {(experience?.links || experience?.badge) && (
-          <div className="flex gap-2 flex-wrap mb-1">
+          <div className="flex gap-2 flex-wrap">
             {experience?.badge && (
               <span className="tag">
                 {experience.badge}
@@ -43,9 +58,9 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
           </div>
         )}
 
-        <p className="text-muted-foreground">
-          {experience.description}
-        </p>
+        {experience.tags && (
+          <p className="experience-tags">{experience.tags.join(" · ")}</p>
+        )}
       </div>
     </article>
   );

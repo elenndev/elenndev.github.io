@@ -26,15 +26,15 @@ const stacks = [
 const content: Record<string, { title: string; text: string }> = {
   sobre: {
     title: "Sobre Mim",
-    text: "Dev FullStack com experiência em construção e evolução de produtos digitais, atuando desde a identificação de problemas até a entrega de soluções funcionais. Tenho prática em colaborar em decisões arquiteturais, documentação técnica e organização de processos de desenvolvimento, além de experiência com liderança de projetos e trabalho em equipe. Já participei tanto de iniciativas profissionais quanto de projetos voluntários, contribuindo com planejamento técnico, revisão de código e desenvolvimento de aplicações escaláveis e bem estruturadas. Busco constantemente aprimorar minhas habilidades, mantendo foco em qualidade de código, clareza de comunicação e entrega de soluções que gerem valor real para usuários e equipes.",
+    text: "Desenvolvedora full stack na FWK Global, graduanda em Engenharia de Software. Por lá, integro a freireAI à plataforma Orfeu — ligando suas rotas e componentes aos fluxos do sistema — e trabalho na evolução da plataforma como um todo. No dia a dia, modelo domínios e permissões, desenho arquiteturas e investigo gargalos de performance e condições de corrida em produção, reproduzindo as falhas com testes locais para corrigi-las na arquitetura. Minha trajetória começou no Programa Impulse, onde fui aluna destaque, liderei um projeto da prototipação ao pitch e voltei como monitora técnica, orientando squads de inovação da concepção à entrega.",
   },
   experiencia: {
     title: "Experiência",
-    text: "Atuo no desenvolvimento e evolução de aplicações web com React, NextJs, Node.js e TypeScript, participando da implementação de funcionalidades, manutenção de sistemas, decisões técnicas e colaboração em projetos de produto e iniciativas voluntárias.",
+    text: "Da modelagem de regras de negócio à correção de gargalos em produção — o que faço em cada experiência, em tópicos.",
   },
   projetos: {
     title: "Projetos",
-    text: "Desenvolvimento de portfólios interativos, dashboards administrativos, landing pages responsivas, e-commerce com integração de pagamento, e aplicações full-stack com autenticação e banco de dados.",
+    text: "Projetos que nasceram de problemas reais — vender sem depender de catálogo manual, doar com transparência, autenticar com segurança — e viraram sistemas: regras de negócio, integrações e testes.",
   },
 };
 

@@ -157,6 +157,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .experience-title h3 { margin: 0; font-weight: 600; font-size: 15px; }
 .experience-title > span { color: hsl(var(--muted-foreground)); font-size: 12px; }
 .experience-role { color: hsl(var(--muted-foreground)); font-size: 13px; margin-top: 6px; }
+.experience-highlights { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.experience-highlights li { display: flex; align-items: flex-start; gap: 10px; }
+.experience-tags { margin: 0; padding-top: 12px; border-top: 1px solid hsl(var(--border)); font-family: "JetBrains Mono", monospace; font-size: 11px; color: hsl(var(--muted-foreground)); }
 .project-link { display: inline-flex; gap: 8px; align-items: center; justify-content: center; border: 1px solid hsl(var(--border)); padding: 8px 12px; min-height: 44px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: hsl(var(--foreground)); }
 .project-link:hover { color: hsl(var(--primary)); border-color: hsl(var(--primary)); }
 .contact-links { display: flex; flex-wrap: wrap; gap: 12px 28px; }

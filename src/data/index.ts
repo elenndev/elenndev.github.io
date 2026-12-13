@@ -8,6 +8,7 @@ export interface IExperience {
   date: string;
   role: string;
   description: string;
+  highlights?: string[];
   tags?: string[];
   links?: { name: string; href: string }[];
 }
@@ -15,27 +16,37 @@ export interface IExperience {
 export const experiences: IExperience[] = [
   {
     name: "FWK Global",
-    date: "2026 – Atual",
+    date: "Dez 2025 – Atual",
     role: "Desenvolvedora Full Stack (Trainee)",
     description:
-      "Atuação no desenvolvimento e evolução da plataforma Orfeu e da freireAI. Desenvolvi o módulo de matchmaking (conectando desafios corporativos a startups), pela implementação de otimizações de performance backend (refatoração para Singleton no MongoDB Atlas reduzindo picos de conexões de 65 para 5) e pela resolução de problemas de concorrência e isolamento de contexto (req.user) para prevenção de falhas de auditoria.",
+      "Desenvolvimento e evolução da plataforma Orfeu e integração da freireAI ao sistema.",
+    highlights: [
+      "Projetei a arquitetura e os fluxos do matchmaking do Orfeu, conectando desafios de grandes corporações a startups do ecossistema.",
+      "Restruturei o fluxo de convites separando a entidade Invites da tabela de usuários, garantindo RBAC por grupo no onboarding.",
+      "Diagnostiquei um gargalo de conexões no MongoDB Atlas e, com o padrão Singleton sobre o pool, reduzi de 65 para 5 conexões, eliminando timeouts em produção.",
+      "Reproduzi um vazamento de estado global em rotas assíncronas com testes locais de concorrência (Bash/Curl) e isolei o contexto por requisição (req.user), protegendo a integridade dos logs de auditoria.",
+      "Integro a freireAI à plataforma Orfeu, conectando rotas, componentes e prompts aos fluxos do sistema.",
+    ],
     tags: [
       "Node.js",
       "TypeScript",
-      "React",
       "MongoDB",
-      "Postgres",
-      "Firestore",
-      "Arquitetura de Software",
+      "PostgreSQL",
+      "Concorrência",
+      "RBAC",
     ],
   },
   {
     name: "Programa Impulse (FWK Global & CanPack)",
-    date: "2025 – 2026",
+    date: "Dez 2025 – Atual",
     badge: "Programa de Inovação",
     role: "Monitora Técnica & Aluna Destaque",
     description:
-      "Iniciei como aluna e líder do projeto 'Inova Tech' (CRM para academias), conduzindo desde a prototipação até o Pitch do produto. Devido ao alto desempenho técnico e de liderança, fui convidada a retornar como Monitora Técnica do programa, orientando e acompanhando squads na concepção, arquitetura e entrega de projetos de inovação tecnológica.",
+      "Programa de inovação tecnológica da FWK Global em parceria com a CanPack.",
+    highlights: [
+      "Liderei o projeto “Inova Tech” (CRM para academias), da prototipação ao pitch, como aluna do programa.",
+      "Como monitora técnica, oriento squads na concepção, na arquitetura e na entrega de projetos de inovação, com revisão de código.",
+    ],
     tags: [
       "Mentoria Técnica",
       "Liderança de Squads",
@@ -49,7 +60,11 @@ export const experiences: IExperience[] = [
     badge: "Trabalho Voluntário",
     role: "Desenvolvedora Full Stack",
     description:
-      "Atuação voluntária no desenvolvimento de sistemas web para ONGs, como a Associação Cultural e Educacional Violeta Eliz. Colaborei no planejamento técnico, revisão de código e formação de squads dentro da comunidade, focando em boas práticas, acessibilidade e interfaces responsivas.",
+      "Desenvolvimento voluntário de sistemas web para ONGs.",
+    highlights: [
+      "Desenvolvi o website da Associação Cultural e Educacional Violeta Eliz, do planejamento técnico à entrega.",
+      "Apoio a estruturação de squads da comunidade e revisões de código, com foco em boas práticas, acessibilidade e interfaces responsivas.",
+    ],
     tags: [
       "React",
       'Next.js',
@@ -99,7 +114,7 @@ export const projects: IProject[] = [
     shortDescription:
       "Plataforma institucional para a ONG Violeta Eliz com gestão de doações via PayPal, Pix e transparência de projetos sociais.",
     description:
-      "Website institucional desenvolvido para fortalecer a presença digital e a credibilidade da Associação Violeta Eliz. A solução simplifica o fluxo de doações via integração com a API do PayPal e geração automatizada de QR Code para Pix, além de oferecer um painel de prestação de contas com galeria das ações sociais viabilizadas por meio das doações. Construído seguindo a arquitetura Bulletproof React e containerizado com Docker.",
+      "Website institucional desenvolvido para fortalecer a presença digital e a credibilidade da Associação Violeta Eliz. A solução simplifica o fluxo de doações via integração com a API do PayPal e geração automatizada de QR Code para Pix, além de oferecer um painel de prestação de contas com galeria das ações sociais viabilizadas por meio das doações. Construído com arquitetura em módulos por feature e ambiente containerizado, para evoluir sem acoplar doação, conteúdo e prestação de contas.",
     featuresAndDetails: [
       "Integração com a API do PayPal e checkout facilitado com QR Code dinâmico para Pix",
       "Galeria de prestação de contas e transparência das ações sociais",
@@ -123,7 +138,7 @@ export const projects: IProject[] = [
       { name: "Deploy", href: "https://amevis.com.br/" },
     ],
     shortDescription:
-      "Catálogo digital e para perfumaria importada com carrinho e checkout automatizado via WhatsApp.",
+      "Catálogo digital que eliminou o envio manual de tabelas de preço: o cliente monta o carrinho e o pedido chega pronto no WhatsApp.",
     description:
       "Catálogo digital desenvolvido para a Amevis focado na otimização da jornada de compra e redução do tempo de atendimento. O sistema substitui o envio manual de catálogos e tabelas de preços por uma vitrine interativa com carrinho de compras integrado, gerando uma mensagem estruturada no WhatsApp com os itens selecionados para a finalização imediata do pedido.",
     featuresAndDetails: [
@@ -143,7 +158,7 @@ export const projects: IProject[] = [
     shortDescription:
       "Microserviço de autenticação segura e verificação de dois fatores (2FA) via e-mail.",
     description:
-      "API desenvolvida em NestJS estruturada sob padrões de Clean Architecture para gestão de identidades e autenticação de dois fatores. Implementa geração, envio e validação temporal de PINs de segurança, garantindo controle estrito de expiração e revogação de tokens.",
+      "API desenvolvida em NestJS estruturada sob padrões de Clean Architecture para gestão de identidades e autenticação de dois fatores. Implementa geração, envio e validação temporal de PINs de segurança, garantindo controle estrito de expiração, revogação de tokens e auditoria de tentativas.",
     featuresAndDetails: [
       "Fluxo seguro de autenticação com múltiplos fatores (2FA)",
       "Geração e validação de PIN temporal com controle de expiração",
