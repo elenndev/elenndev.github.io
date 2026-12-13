@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+
 interface CircleRingProps {
   activeSection: string;
   onSectionChange: (section: string) => void;
@@ -16,6 +18,33 @@ const nodes = [
 ];
 
 const CircleRing = ({ activeSection, onSectionChange, subNodeLabel }: CircleRingProps) => {
+  // Mantém o sub-nó montado durante a animação de saída quando ele some.
+  const [renderedLabel, setRenderedLabel] = useState(subNodeLabel);
+  const [isLeaving, setIsLeaving] = useState(false);
+  const exitTimer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    if (subNodeLabel) {
+      window.clearTimeout(exitTimer.current);
+      setRenderedLabel(subNodeLabel);
+      setIsLeaving(false);
+    } else if (renderedLabel) {
+      setIsLeaving(true);
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      exitTimer.current = window.setTimeout(
+        () => {
+          setRenderedLabel(undefined);
+          setIsLeaving(false);
+        },
+        reduceMotion ? 0 : 180,
+      );
+    }
+    return () => window.clearTimeout(exitTimer.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subNodeLabel]);
+
+  const displayLabel = subNodeLabel ?? renderedLabel;
+
   return (
     <div className="radar">
       <svg viewBox="0 0 280 280" className="radar-svg" aria-hidden="true">
@@ -36,8 +65,15 @@ const CircleRing = ({ activeSection, onSectionChange, subNodeLabel }: CircleRing
               className={`radar-link${activeSection === node.id ? " radar-link-active" : ""}`}
             />
           ))}
-          {subNodeLabel && (
-            <line x1="39" y1="202" x2="22" y2="241" className="radar-link-sub" />
+          {displayLabel && (
+            <line
+              key={displayLabel}
+              x1="39"
+              y1="202"
+              x2="22"
+              y2="241"
+              className={`radar-link-sub${isLeaving ? " radar-link-sub-leaving" : ""}`}
+            />
           )}
         </g>
         <circle cx="140" cy="140" r="24" className="radar-core" />
@@ -61,13 +97,15 @@ const CircleRing = ({ activeSection, onSectionChange, subNodeLabel }: CircleRing
             </button>
           );
         })}
-        {subNodeLabel && (
+        {displayLabel && (
           <span
-            className="radar-node radar-subnode"
+            key={displayLabel}
+            className={`radar-node radar-subnode${isLeaving ? " radar-subnode-leaving" : ""}`}
             role="img"
-            aria-label={`Projeto ${subNodeLabel.replace("/", " de ")}`}
+            aria-label={`Projeto ${displayLabel.replace("/", " de ")}`}
+            aria-hidden={isLeaving || undefined}
           >
-            {subNodeLabel}
+            {displayLabel}
           </span>
         )}
       </div>

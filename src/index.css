@@ -103,8 +103,14 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .radar-node--top { left: 50%; top: 20%; transform: translate(-50%, -50%); }
 .radar-node--right { left: 86%; top: 72%; transform: translate(-78%, -50%); }
 .radar-node--left { left: 14%; top: 72%; transform: translate(-22%, -50%); }
-.radar-link-sub { stroke: hsl(var(--primary)); stroke-width: 1.5; }
-.radar-subnode { left: 8%; top: 86%; transform: translate(-50%, -50%); border-color: hsl(var(--primary)); cursor: default; }
+.radar-link-sub { stroke: hsl(var(--primary)); stroke-width: 1.5; stroke-dasharray: 44; animation: sublink-in .22s ease-out both; }
+@keyframes sublink-in { from { stroke-dashoffset: 44; } to { stroke-dashoffset: 0; } }
+.radar-link-sub-leaving { animation: sublink-out .18s ease-in both; }
+@keyframes sublink-out { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 44; } }
+.radar-subnode { left: 8%; top: 86%; transform: translate(-50%, -50%); border-color: hsl(var(--primary)); cursor: default; animation: subnode-in .22s ease-out; }
+@keyframes subnode-in { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+.radar-subnode-leaving { animation: subnode-out .18s ease-in both; }
+@keyframes subnode-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: .6; } }
 .radar-subnode:hover { color: hsl(var(--muted-foreground)); border-color: hsl(var(--primary)); }
 .radar-node-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; flex-shrink: 0; }
 .radar-node-active { color: hsl(var(--background)); border-color: hsl(var(--primary)); background: hsl(var(--primary)); }
