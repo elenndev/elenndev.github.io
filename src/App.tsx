@@ -3,6 +3,7 @@ import SectionContent from "./components/ui/SectionContent";
 import GraphNav from "./components/GraphNav";
 import ThemeToggle from "./components/ThemeToggle";
 import ScrollTopBottomButton from "./components/ScrollTopBottomButton";
+import { projects, type IProject } from "./data";
 
 const sections = ["sobre", "experiencia", "projetos"];
 
@@ -12,6 +13,7 @@ const FLIP_SELECTORS = [".graph-visual", ".orbital-right"];
 
 export const App = () => {
   const [activeSection, setActiveSection] = useState("sobre");
+  const [selectedProject, setSelectedProject] = useState<IProject | null>(null);
   const cooldownRef = useRef(false);
 
   const changeSection = useCallback(
@@ -21,6 +23,7 @@ export const App = () => {
       const nextIndex = currentIndex + direction;
       if (nextIndex < 0 || nextIndex >= sections.length) return;
       cooldownRef.current = true;
+      if (sections[nextIndex] !== "projetos") setSelectedProject(null);
       setActiveSection(sections[nextIndex]);
       // Scroll back to top when changing section
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -50,6 +53,7 @@ export const App = () => {
       });
     }
 
+    if (section !== "projetos") setSelectedProject(null);
     setActiveSection(section);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -120,6 +124,12 @@ export const App = () => {
       window.removeEventListener("touchend", handleTouchEnd);
     };
   }, [changeSection]);
+
+  const subNodeLabel =
+    activeSection === "projetos" && selectedProject
+      ? `${projects.findIndex((p) => p === selectedProject) + 1}/${projects.length}`
+      : undefined;
+
   return (
     <main className="portfolio-shell">
       <a href="#section-heading" className="skip-link">Pular para o conteúdo</a>
@@ -136,6 +146,7 @@ export const App = () => {
             <GraphNav
               activeSection={activeSection}
               onSectionChange={handleSectionChange}
+              subNodeLabel={subNodeLabel}
             />
           </div>
         )}
@@ -148,11 +159,14 @@ export const App = () => {
           <section id="section-content" tabIndex={-1} aria-label="Conteúdo da seção">
             <SectionContent
               activeSection={activeSection}
+              selectedProject={selectedProject}
+              onSelectedProjectChange={setSelectedProject}
               navSlot={
                 activeSection === "experiencia" ? (
                   <GraphNav
                     activeSection={activeSection}
                     onSectionChange={handleSectionChange}
+                    subNodeLabel={subNodeLabel}
                   />
                 ) : undefined
               }

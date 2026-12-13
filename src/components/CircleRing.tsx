@@ -1,6 +1,7 @@
 interface CircleRingProps {
   activeSection: string;
   onSectionChange: (section: string) => void;
+  subNodeLabel?: string;
 }
 
 // Cada seção é um ponto sobre os anéis do radar: topo, inferior direito e
@@ -14,7 +15,7 @@ const nodes = [
   { id: "projetos", label: "Projetos", positionClass: "radar-node--left", x: 39, y: 202 },
 ];
 
-const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
+const CircleRing = ({ activeSection, onSectionChange, subNodeLabel }: CircleRingProps) => {
   return (
     <div className="radar">
       <svg viewBox="0 0 280 280" className="radar-svg" aria-hidden="true">
@@ -35,6 +36,9 @@ const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
               className={`radar-link${activeSection === node.id ? " radar-link-active" : ""}`}
             />
           ))}
+          {subNodeLabel && (
+            <line x1="39" y1="202" x2="22" y2="241" className="radar-link-sub" />
+          )}
         </g>
         <circle cx="140" cy="140" r="24" className="radar-core" />
         <text x="140" y="145" textAnchor="middle" className="radar-core-text">
@@ -57,6 +61,15 @@ const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
             </button>
           );
         })}
+        {subNodeLabel && (
+          <span
+            className="radar-node radar-subnode"
+            role="img"
+            aria-label={`Projeto ${subNodeLabel.replace("/", " de ")}`}
+          >
+            {subNodeLabel}
+          </span>
+        )}
       </div>
     </div>
   );

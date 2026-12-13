@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import SkillCard from "././SkillCard";
 import ExperienceCard from "././ExperienceCard";
 import ProjectCard from "././ProjectCard";
@@ -8,6 +8,8 @@ import { experiences, type IProject, projects } from "../../data";
 interface SectionContentProps {
   activeSection: string;
   navSlot?: ReactNode;
+  selectedProject: IProject | null;
+  onSelectedProjectChange: (project: IProject | null) => void;
 }
 
 const stacks = [
@@ -35,19 +37,13 @@ const content: Record<string, { title: string; text: string }> = {
   },
 };
 
-const SectionContent = ({ activeSection, navSlot }: SectionContentProps) => {
+const SectionContent = ({ activeSection, navSlot, selectedProject, onSelectedProjectChange }: SectionContentProps) => {
   const section = content[activeSection];
-  const [selectedProject, setSelectedProject] = useState<IProject | null>(null);
-
-  // Reset selected project when changing sections
-  if (activeSection !== "projetos" && selectedProject) {
-    setSelectedProject(null);
-  }
 
   const handleNextProject = () => {
     if (!selectedProject) return;
     const index = projects.findIndex((p) => p === selectedProject);
-    setSelectedProject(projects[(index + 1) % projects.length]);
+    onSelectedProjectChange(projects[(index + 1) % projects.length]);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -65,7 +61,7 @@ const SectionContent = ({ activeSection, navSlot }: SectionContentProps) => {
       <ProjectDetail
         key={selectedProject.name}
         project={selectedProject}
-        onBack={() => setSelectedProject(null)}
+        onBack={() => onSelectedProjectChange(null)}
         onNext={handleNextProject}
       />
     );
@@ -80,7 +76,7 @@ const SectionContent = ({ activeSection, navSlot }: SectionContentProps) => {
         <p className="section-description">{section.text}</p>
         {activeSection === "experiencia" && navSlot}
         {activeSection === "projetos" && <div className="section-cards">
-          {projects.slice(0, 2).map((project) => <ProjectCard key={project.name} project={project} onClick={() => setSelectedProject(project)} />)}
+          {projects.slice(0, 2).map((project) => <ProjectCard key={project.name} project={project} onClick={() => onSelectedProjectChange(project)} />)}
         </div>}
       </div>
 
@@ -89,7 +85,7 @@ const SectionContent = ({ activeSection, navSlot }: SectionContentProps) => {
         <div className={`section-cards ${activeSection === "sobre" ? "skill-grid" : ""}`}>
           {activeSection === "sobre" && stacks.map((stack) => <SkillCard key={stack} name={stack} />)}
           {activeSection === "experiencia" && experiences.map((exp) => <ExperienceCard key={exp.name} experience={exp} />)}
-          {activeSection === "projetos" && projects.slice(2).map((project) => <ProjectCard key={project.name} project={project} onClick={() => setSelectedProject(project)} />)}
+          {activeSection === "projetos" && projects.slice(2).map((project) => <ProjectCard key={project.name} project={project} onClick={() => onSelectedProjectChange(project)} />)}
         </div>
       </section>
     </div>

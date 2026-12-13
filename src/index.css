@@ -103,6 +103,9 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .radar-node--top { left: 50%; top: 20%; transform: translate(-50%, -50%); }
 .radar-node--right { left: 86%; top: 72%; transform: translate(-78%, -50%); }
 .radar-node--left { left: 14%; top: 72%; transform: translate(-22%, -50%); }
+.radar-link-sub { stroke: hsl(var(--primary)); stroke-width: 1.5; }
+.radar-subnode { left: 8%; top: 86%; transform: translate(-50%, -50%); border-color: hsl(var(--primary)); cursor: default; }
+.radar-subnode:hover { color: hsl(var(--muted-foreground)); border-color: hsl(var(--primary)); }
 .radar-node-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; flex-shrink: 0; }
 .radar-node-active { color: hsl(var(--background)); border-color: hsl(var(--primary)); background: hsl(var(--primary)); }
 .radar-node-active:hover { color: hsl(var(--background)); }
