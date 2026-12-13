@@ -97,7 +97,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .radar-nodes { position: absolute; inset: 0; }
 .radar-node { position: absolute; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 6px 11px; border: 1px solid hsl(var(--border)); background: hsl(var(--background)); color: hsl(var(--muted-foreground)); font-family: "JetBrains Mono", monospace; font-size: 11px; white-space: nowrap; transition: color .15s, border-color .15s, background-color .15s; }
 .radar-node:hover { color: hsl(var(--foreground)); border-color: hsl(var(--foreground)); }
-.radar-node--top { left: 50%; top: 8%; transform: translate(-50%, -50%); }
+.radar-node--top { left: 50%; top: 20%; transform: translate(-50%, -50%); }
 .radar-node--right { left: 86%; top: 72%; transform: translate(-78%, -50%); }
 .radar-node--left { left: 14%; top: 72%; transform: translate(-22%, -50%); }
 .radar-node-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; flex-shrink: 0; }
