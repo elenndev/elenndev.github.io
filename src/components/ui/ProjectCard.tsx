@@ -13,15 +13,12 @@ const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
       onClick={onClick}
       className="project-card"
     >
-      <span className="folder-tab" aria-hidden="true">
-        <svg className="file-mark" viewBox="0 0 20 18" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <path d="M1 16V2h6l3 3h9v11H1Zm0-9h18" />
-        </svg>
-        PASTA / PROJETO
-      </span>
       <span className="folder-face">
+        {project.image && (
+          <img className="project-card-image" src={project.image} alt="" loading="lazy" />
+        )}
         <span className="card-heading">
-          <span>{project.name}</span><span aria-hidden="true">↗</span>
+          <span>{project.name}</span>
         </span>
         <span className="card-body">
           <span className="text-muted-foreground">
@@ -29,16 +26,12 @@ const ProjectCard = ({ project, onClick }: ProjectCardProps) => {
           </span>
           <span className="flex gap-2 flex-wrap">
             {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="tag"
-              >
-                <span className="tag-square" aria-hidden="true" />
+              <span key={tag} className="tag">
                 {tag}
               </span>
             ))}
           </span>
-          <span className="card-action">VER PROJETO <span aria-hidden="true">→</span></span>
+          <span className="card-action">Ver detalhes</span>
         </span>
       </span>
     </button>

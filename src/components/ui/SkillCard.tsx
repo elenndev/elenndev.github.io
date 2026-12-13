@@ -31,15 +31,11 @@ const SkillCard = ({ name }: SkillCardProps) => {
   const Icon = iconMap[name];
 
   return (
-    <div className="skill-card">
-      <span className="skill-name">
-        {name}
-      </span>
+    <div className="skill-row">
       <span className="skill-icon" aria-hidden="true">
-        {Icon && (
-          <Icon size={30} />
-        )}
+        {Icon && <Icon size={20} />}
       </span>
+      <span>{name}</span>
     </div>
   );
 };

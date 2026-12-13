@@ -56,10 +56,8 @@ const SectionContent = ({ activeSection }: SectionContentProps) => {
   return (
     <div key={activeSection} className={`section-content section-${activeSection}`}>
       <div className="orbital-left animate-fade-in">
-        <p className="orbital-index" aria-hidden="true"><span className="orbital-marker">I. / </span>{activeSection === "sobre" ? "PERFIL" : activeSection === "experiencia" ? "TRAJETÓRIA" : "SELEÇÃO DE TRABALHOS"}</p>
         <div className="section-heading">
-          <h2 id="section-heading" tabIndex={-1}><span aria-hidden="true">/ </span>{section.title}</h2>
-          <span className="section-code" aria-hidden="true">{activeSection === "sobre" ? "01" : activeSection === "experiencia" ? "02" : "03"}</span>
+          <h2 id="section-heading" tabIndex={-1}>{section.title}</h2>
         </div>
         <p className="section-description">{section.text}</p>
         {activeSection === "experiencia" && <div className="section-cards">
@@ -71,8 +69,7 @@ const SectionContent = ({ activeSection }: SectionContentProps) => {
       </div>
 
       <section className="orbital-right animate-fade-in" aria-label={activeSection === "sobre" ? "Ferramentas e tecnologias" : activeSection === "experiencia" ? "Outras experiências" : "Outros projetos"}>
-        <p className="orbital-index" aria-hidden="true"><span className="orbital-marker">III. / </span>{activeSection === "sobre" ? "CAIXA DE FERRAMENTAS" : "CONEXÕES"}</p>
-        {activeSection === "sobre" && <h3 className="stack-caption">FERRAMENTAS & TECNOLOGIAS <span aria-hidden="true">↘</span></h3>}
+        {activeSection === "sobre" && <h3 className="stack-caption">Tecnologias</h3>}
         <div className={`section-cards ${activeSection === "sobre" ? "skill-grid" : ""}`}>
           {activeSection === "sobre" && stacks.map((stack) => <SkillCard key={stack} name={stack} />)}
           {activeSection === "experiencia" && experiences.slice(1).map((exp) => <ExperienceCard key={exp.name} experience={exp} />)}

@@ -1,6 +1,4 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import CircleRing from "./components/CircleRing";
 import SectionContent from "./components/ui/SectionContent";
 import GraphNav from "./components/GraphNav";
 import ThemeToggle from "./components/ThemeToggle";
@@ -78,51 +76,28 @@ export const App = () => {
       <header className="utility-header">
         <a className="site-id" href="/" aria-label="Elenndev, início">
           <span className="pixel-mark" aria-hidden="true">✳</span>
-          <span>ELENNDEV<span className="utility-subtitle">PORTFÓLIO / DESENVOLVIMENTO</span></span>
+          <span>ELENNDEV</span>
         </a>
         <ThemeToggle />
       </header>
       <div className="workspace">
         <div className="navigation-panel">
-          <div className="panel-caption"><span><span className="orbital-marker">II. / </span>IDEIAS EM ÓRBITA</span><span>[ N ]</span></div>
           <GraphNav
             activeSection={activeSection}
             onSectionChange={setActiveSection}
-            avatarSlot={<CircleRing />}
           />
         </div>
 
         <div className="content-panel">
           <div className="identity">
-            <p className="eyebrow"><span className="status-square" /> CÓDIGO, PESSOAS & POSSIBILIDADES</p>
             <h1>Elenndev<span className="wordmark-dot">.</span></h1>
-            <p className="identity-role">Desenvolvedora FullStack Júnior</p>
-            <div className="identity-rule" aria-hidden="true"><span>DEV / PORTFÓLIO PESSOAL</span><span>[ EL ]</span></div>
+            <p className="identity-role">Desenvolvedora FullStack Júnior — React, Node.js e TypeScript</p>
           </div>
           <section id="section-content" tabIndex={-1} aria-label="Conteúdo da seção">
             <SectionContent activeSection={activeSection} />
           </section>
         </div>
       </div>
-
-      <footer className="workspace-footer">
-        <span className="footer-index">0{sections.indexOf(activeSection) + 1} / 03 <span>— {activeSection === "experiencia" ? "EXPERIÊNCIA" : activeSection.toUpperCase()}</span></span>
-      <button
-        type="button"
-        aria-label={activeSection === "projetos" ? "Seção anterior" : "Próxima seção"}
-        onClick={() => {
-          const isLast = activeSection === sections[sections.length - 1];
-          changeSection(isLast ? -1 : 1);
-        }}
-        className="section-step"
-      >
-        {activeSection === sections[sections.length - 1] ? (
-          <><span>SEÇÃO ANTERIOR</span><ChevronUp size={16} /></>
-        ) : (
-          <><span>PRÓXIMA SEÇÃO</span><ChevronDown size={16} /></>
-        )}
-      </button>
-      </footer>
     </main>
   );
 };

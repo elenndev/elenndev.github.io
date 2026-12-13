@@ -40,7 +40,6 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
 
       </div>
       <section className="orbital-right animate-fade-in" aria-label="Sobre o projeto">
-      <p className="orbital-index" aria-hidden="true"><span className="orbital-marker">III. / </span>SOBRE O PROJETO</p>
       {/* Description */}
       <p className="text-muted-foreground">
         {project.description}
@@ -55,7 +54,7 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
               key={feature}
               className="text-muted-foreground flex items-start gap-2"
             >
-              <span className="tag-square mt-2 bg-primary" aria-hidden="true" />
+              <span aria-hidden="true">—</span>
               {feature}
             </li>
           ))}
@@ -69,7 +68,6 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
             key={tag}
             className="tag"
           >
-            <span className="tag-square" aria-hidden="true" />
             {tag}
           </span>
         ))}

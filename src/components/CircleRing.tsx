@@ -1,23 +1,49 @@
-const CircleRing = () => {
+interface CircleRingProps {
+  activeSection: string;
+  onSectionChange: (section: string) => void;
+}
+
+// Cada seção é um ponto sobre os anéis do radar: topo, inferior direito e
+// inferior esquerdo. Os botões são HTML (acessíveis por teclado) sobrepostos
+// ao SVG decorativo.
+const nodes = [
+  { id: "sobre", label: "Sobre Mim", positionClass: "radar-node--top" },
+  { id: "experiencia", label: "Experiência", positionClass: "radar-node--right" },
+  { id: "projetos", label: "Projetos", positionClass: "radar-node--left" },
+];
+
+const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
   return (
-    <div className="radar" aria-hidden="true">
-      <svg viewBox="0 0 280 280" className="radar-svg">
-        <defs>
-          <path id="radar-type-path" d="M140,140 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0" />
-        </defs>
-        <text className="radar-type"><textPath href="#radar-type-path">DESENVOLVIMENTO WEB · IDEIAS EM CONEXÃO · ELENNDEV · </textPath></text>
+    <div className="radar">
+      <svg viewBox="0 0 280 280" className="radar-svg" aria-hidden="true">
         <g fill="none" stroke="currentColor" strokeWidth="0.8">
           <circle cx="140" cy="140" r="101" />
           <circle cx="140" cy="140" r="87" strokeDasharray="1 5" />
           <circle cx="140" cy="140" r="65" />
-          <circle cx="140" cy="140" r="45" />
-          <path d="M140 25v230M25 140h230" className="radar-crosshair" />
+          <path d="M140 39v202M39 140h202" className="radar-crosshair" />
         </g>
-        <circle cx="140" cy="140" r="23" className="radar-core" />
-        <path d="M133 134l-6 6 6 6m14-12 6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <rect x="237" y="136" width="8" height="8" className="radar-point" />
+        <circle cx="140" cy="140" r="24" className="radar-core" />
+        <text x="140" y="145" textAnchor="middle" className="radar-core-text">
+          EL
+        </text>
       </svg>
-      <span className="radar-coordinate">[ EL / DEV ]</span>
+      <div className="radar-nodes">
+        {nodes.map((node) => {
+          const isActive = activeSection === node.id;
+          return (
+            <button
+              key={node.id}
+              type="button"
+              aria-current={isActive ? "page" : undefined}
+              onClick={() => onSectionChange(node.id)}
+              className={`radar-node ${node.positionClass}${isActive ? " radar-node-active" : ""}`}
+            >
+              <span className="radar-node-dot" aria-hidden="true" />
+              {node.label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 };

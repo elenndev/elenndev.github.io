@@ -8,19 +8,9 @@ interface ExperienceCardProps {
 const ExperienceCard = ({ experience }: ExperienceCardProps) => {
   return (
     <article className="experience-card" aria-label={experience.name}>
-      <svg className="file-fold" viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M.5 .5v19h19L.5 .5Z" />
-      </svg>
-      <div className="file-label" aria-hidden="true">
-        <svg className="file-mark" viewBox="0 0 20 18" fill="none" stroke="currentColor" strokeWidth="1.2">
-          <path d="M3 1h9l5 5v11H3V1Zm9 0v5h5M6 9h8m-8 3h8" />
-        </svg>
-        ARQUIVO / EXPERIÊNCIA
-      </div>
       <div className="experience-heading">
         <div className="experience-title"><h3>{experience.name}</h3><span>{experience.date}</span></div>
         <div className="experience-role">
-          <span className="tag-square" aria-hidden="true" />
           <span>{experience.role}</span>
         </div>
       </div>
@@ -29,7 +19,6 @@ const ExperienceCard = ({ experience }: ExperienceCardProps) => {
           <div className="flex gap-2 flex-wrap mb-1">
             {experience?.badge && (
               <span className="tag">
-                <span className="tag-square" aria-hidden="true" />
                 {experience.badge}
               </span>
             )}

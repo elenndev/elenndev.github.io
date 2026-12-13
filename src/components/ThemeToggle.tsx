@@ -31,8 +31,7 @@ export default function ThemeToggle() {
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
       <span className="theme-swatch" aria-hidden="true" />
-      <span>TEMA: {theme === "dark" ? "ESCURO" : "CLARO"}</span>
-      <span aria-hidden="true">↗</span>
+      <span>Tema {theme === "dark" ? "escuro" : "claro"}</span>
     </button>
   );
 }

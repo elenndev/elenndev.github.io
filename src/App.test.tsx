@@ -29,6 +29,6 @@ test("graph navigation exposes the active section and opens keyboard-accessible 
   expect(screen.getByRole("button", { name: new RegExp(`Abrir projeto: ${projects[0].name}`) })).toBeInTheDocument();
   fireEvent.click(screen.getByRole("button", { name: /experiência/i }));
   expect(screen.getByText("FWK Global")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: /download cv/i })).toHaveAttribute("download");
+  expect(screen.getByRole("link", { name: /baixar cv/i })).toHaveAttribute("download");
   expect(screen.getByRole("button", { name: /ativar tema/i })).toBeInTheDocument();
 });
