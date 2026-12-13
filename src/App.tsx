@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import SectionContent from "./components/ui/SectionContent";
 import GraphNav from "./components/GraphNav";
 import ThemeToggle from "./components/ThemeToggle";
+import ScrollTopBottomButton from "./components/ScrollTopBottomButton";
 
 const sections = ["sobre", "experiencia", "projetos"];
 
@@ -25,6 +26,21 @@ export const App = () => {
     },
     [activeSection],
   );
+
+  // Clique na navegação (radar): troca a seção e rola até centralizar o
+  // título da seção clicada na viewport.
+  const handleSectionChange = useCallback((section: string) => {
+    setActiveSection(section);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("section-heading")?.scrollIntoView?.({
+          behavior: reduceMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      });
+    });
+  }, []);
 
   useEffect(() => {
     const handleWheel = (e: WheelEvent) => {
@@ -84,7 +100,7 @@ export const App = () => {
         <div className="navigation-panel">
           <GraphNav
             activeSection={activeSection}
-            onSectionChange={setActiveSection}
+            onSectionChange={handleSectionChange}
           />
         </div>
 
@@ -98,6 +114,7 @@ export const App = () => {
           </section>
         </div>
       </div>
+      <ScrollTopBottomButton />
     </main>
   );
 };

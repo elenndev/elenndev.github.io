@@ -130,6 +130,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .project-link:hover { color: hsl(var(--primary)); border-color: hsl(var(--primary)); }
 .project-detail { display: contents; font-size: 14px; line-height: 1.75; }
 .detail-heading { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.4; }
+.scroll-fab { display: none; }
 .skip-link { position: fixed; top: -100px; left: 20px; padding: 12px; z-index: 60; background: hsl(var(--card)); }
 .skip-link:focus { top: 16px; }
 .font-styled { font-family: "VT323", monospace; }
@@ -184,6 +185,8 @@ body, .utility-header, .site-id, .theme-toggle, .project-card, .experience-card,
   .section-content, .project-detail { display: flex; flex-direction: column; gap: 28px; }
   .orbital-left, .orbital-right { align-self: stretch; width: 100%; padding-top: 0; gap: 18px; }
   .section-description { font-size: 14px; }
+  .scroll-fab { display: flex; position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 40; width: 48px; height: 48px; align-items: center; justify-content: center; border: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--foreground)); box-shadow: 0 2px 10px hsl(var(--background) / .45); }
+  .scroll-fab:hover { color: hsl(var(--primary)); border-color: hsl(var(--primary)); }
   .experience-title { flex-direction: column; gap: 4px; }
   .experience-heading, .card-body, .card-heading { padding-left: 16px; padding-right: 16px; }
 }
