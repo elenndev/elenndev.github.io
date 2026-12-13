@@ -1,8 +1,11 @@
 {
   "short_name": "Elenndev",
   "name": "portfólio",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#1b1e22",
+  "background_color": "#1b1e22"
 }
