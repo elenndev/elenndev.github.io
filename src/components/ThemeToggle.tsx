@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
@@ -30,8 +31,12 @@ export default function ThemeToggle() {
       aria-label={`Ativar tema ${theme === "dark" ? "claro" : "escuro"}`}
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
     >
-      <span className="theme-swatch" aria-hidden="true" />
-      <span>Tema {theme === "dark" ? "escuro" : "claro"}</span>
+      {theme === "dark" ? (
+        <Sun size={16} aria-hidden="true" />
+      ) : (
+        <Moon size={16} aria-hidden="true" />
+      )}
+      <span>Tema {theme === "dark" ? "claro" : "escuro"}</span>
     </button>
   );
 }

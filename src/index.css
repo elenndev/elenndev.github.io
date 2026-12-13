@@ -62,9 +62,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .site-id { display: flex; align-items: center; gap: 12px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.5; }
 .pixel-mark { font-size: 30px; line-height: 1; }
 .theme-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid hsl(var(--border)); font-family: "JetBrains Mono", monospace; font-size: 11px; background: transparent; color: hsl(var(--foreground)); }
-.theme-toggle:hover { border-color: hsl(var(--foreground)); }
-.theme-swatch { width: 10px; height: 10px; background: hsl(var(--foreground)); border: 1px solid hsl(var(--foreground)); flex-shrink: 0; }
-:root[data-theme="light"] .theme-swatch { background: transparent; }
+.theme-toggle:hover { border-color: hsl(var(--foreground)); color: hsl(var(--primary)); }
 .workspace { display: grid; grid-template-columns: minmax(0, 1.08fr) clamp(260px, 24vw, 360px) minmax(0, .92fr); column-gap: clamp(32px, 4vw, 64px); row-gap: 36px; align-content: start; padding: 48px 0 64px; flex: 1; }
 .content-panel, #section-content, .section-content { display: contents; }
 .identity { grid-column: 1 / -1; grid-row: 1; justify-self: start; width: min(100%, 640px); text-align: left; }
