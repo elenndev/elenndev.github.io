@@ -182,7 +182,7 @@ body, .utility-header, .site-id, .theme-toggle, .project-card, .experience-card,
   .cv-link { margin: 16px auto 0; }
   #section-content { display: block; order: 2; padding: 28px 0 36px; }
   .section-content, .project-detail { display: flex; flex-direction: column; gap: 28px; }
-  .orbital-left, .orbital-right { padding-top: 0; gap: 18px; }
+  .orbital-left, .orbital-right { align-self: stretch; width: 100%; padding-top: 0; gap: 18px; }
   .section-description { font-size: 14px; }
   .experience-title { flex-direction: column; gap: 4px; }
   .experience-heading, .card-body, .card-heading { padding-left: 16px; padding-right: 16px; }
