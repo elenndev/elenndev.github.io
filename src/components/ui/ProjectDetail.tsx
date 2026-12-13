@@ -38,13 +38,13 @@ const ProjectDetail = ({ project, onBack }: ProjectDetailProps) => {
         </div>
       )}
 
-      </div>
-      <section className="orbital-right animate-enter-right" aria-label="Sobre o projeto">
       {/* Description */}
       <p className="text-muted-foreground">
         {project.description}
       </p>
 
+      </div>
+      <section className="orbital-right animate-enter-right" aria-label="Detalhes do projeto">
       {/* Features */}
       <div className="flex flex-col gap-1.5">
         <h3 className="stack-caption">Detalhes:</h3>
