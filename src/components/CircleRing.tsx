@@ -6,10 +6,12 @@ interface CircleRingProps {
 // Cada seção é um ponto sobre os anéis do radar: topo, inferior direito e
 // inferior esquerdo. Os botões são HTML (acessíveis por teclado) sobrepostos
 // ao SVG decorativo.
+// x/y são o ponto de ancoragem do chip no viewBox 280x280 (mesmos % do CSS),
+// usados para desenhar a linha que conecta cada nó ao centro do radar.
 const nodes = [
-  { id: "sobre", label: "Sobre Mim", positionClass: "radar-node--top" },
-  { id: "experiencia", label: "Experiência", positionClass: "radar-node--right" },
-  { id: "projetos", label: "Projetos", positionClass: "radar-node--left" },
+  { id: "sobre", label: "Sobre Mim", positionClass: "radar-node--top", x: 140, y: 56 },
+  { id: "experiencia", label: "Experiência", positionClass: "radar-node--right", x: 241, y: 202 },
+  { id: "projetos", label: "Projetos", positionClass: "radar-node--left", x: 39, y: 202 },
 ];
 
 const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
@@ -21,6 +23,18 @@ const CircleRing = ({ activeSection, onSectionChange }: CircleRingProps) => {
           <circle cx="140" cy="140" r="87" strokeDasharray="1 5" className="radar-dashed-ring" />
           <circle cx="140" cy="140" r="65" />
           <path d="M140 39v202M39 140h202" className="radar-crosshair" />
+        </g>
+        <g>
+          {nodes.map((node) => (
+            <line
+              key={node.id}
+              x1="140"
+              y1="140"
+              x2={node.x}
+              y2={node.y}
+              className={`radar-link${activeSection === node.id ? " radar-link-active" : ""}`}
+            />
+          ))}
         </g>
         <circle cx="140" cy="140" r="24" className="radar-core" />
         <text x="140" y="145" textAnchor="middle" className="radar-core-text">

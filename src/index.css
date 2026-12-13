@@ -92,6 +92,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .radar { position: relative; width: 100%; max-width: 340px; margin: auto; color: hsl(var(--muted-foreground)); }
 .radar-svg { display: block; width: 100%; }
 .radar-crosshair { opacity: .25; }
+.radar-link { stroke: hsl(var(--muted-foreground)); stroke-opacity: .35; stroke-width: 1; }
+.radar-link-active { stroke: hsl(var(--primary)); stroke-opacity: 1; stroke-width: 1.5; }
 .radar-core { fill: hsl(var(--card)); stroke: hsl(var(--foreground)); stroke-width: 1; }
 .radar-core-text { fill: hsl(var(--foreground)); font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: .5px; }
 .radar-nodes { position: absolute; inset: 0; }
