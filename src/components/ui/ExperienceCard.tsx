@@ -6,8 +6,10 @@ interface ExperienceCardProps {
 }
 
 const ExperienceCard = ({ experience }: ExperienceCardProps) => {
+  const isCurrent = experience.date.includes("Atual");
   return (
-    <article className="experience-card" aria-label={experience.name}>
+    <article className={`experience-card${isCurrent ? " experience-card-current" : ""}`} aria-label={experience.name}>
+      {isCurrent && <span className="current-badge">Atual</span>}
       <div className="experience-heading">
         <div className="experience-title"><h3>{experience.name}</h3><span>{experience.date}</span></div>
         <div className="experience-role">
