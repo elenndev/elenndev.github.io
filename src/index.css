@@ -63,7 +63,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .site-id { display: flex; align-items: center; gap: 12px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.5; }
 .pixel-mark { font-size: 30px; line-height: 1; }
 .theme-toggle { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid hsl(var(--border)); font-family: "JetBrains Mono", monospace; font-size: 11px; background: transparent; color: hsl(var(--foreground)); }
-.theme-toggle:hover { border-color: hsl(var(--foreground)); color: hsl(var(--primary)); }
+.theme-toggle:hover { border-color: hsl(var(--primary)); color: hsl(var(--primary)); }
 .workspace { display: grid; grid-template-columns: minmax(0, 1.08fr) clamp(260px, 24vw, 360px) minmax(0, .92fr); column-gap: clamp(32px, 4vw, 64px); row-gap: 36px; align-content: start; padding: 48px 0 64px; flex: 1; }
 .content-panel, #section-content, .section-content { display: contents; }
 .identity { grid-column: 1 / -1; grid-row: 1; justify-self: start; width: min(100%, 640px); text-align: left; }
@@ -82,11 +82,11 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .section-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .skill-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
 .skill-row { display: flex; align-items: center; gap: 14px; padding: 10px 2px; border-bottom: 1px solid hsl(var(--border)); font-size: 14px; }
-.skill-row:hover { background: hsl(var(--primary) / .06); }
+.skill-row:hover { border-bottom-color: hsl(var(--primary)); }
 .skill-icon { display: flex; color: hsl(var(--muted-foreground)); flex-shrink: 0; transition: color .15s ease; }
 .skill-row:hover .skill-icon { color: hsl(var(--primary)); }
-.skill-name-text { display: inline-block; transition: transform .15s ease, color .15s ease; }
-.skill-row:hover .skill-name-text { transform: translateX(4px); color: hsl(var(--foreground)); }
+.skill-name-text { display: inline-block; transition: color .15s ease; }
+.skill-row:hover .skill-name-text { color: hsl(var(--primary)); }
 
 .graph-nav { position: relative; }
 .graph-visual { position: relative; padding: 10px 0 0; }
@@ -113,6 +113,7 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 @keyframes subnode-out { from { opacity: 1; scale: 1; } to { opacity: 0; scale: .6; } }
 .radar-subnode:hover { color: hsl(var(--muted-foreground)); border-color: hsl(var(--primary)); }
 .radar-node-dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid currentColor; flex-shrink: 0; }
+.radar-node:not(.radar-node-active):hover .radar-node-dot { background: hsl(var(--primary)); border-color: hsl(var(--primary)); }
 .radar-node-active { color: hsl(var(--background)); border-color: hsl(var(--primary)); background: hsl(var(--primary)); }
 .radar-node-active:hover { color: hsl(var(--background)); }
 .radar-node-active .radar-node-dot { background: hsl(var(--background)); border-color: hsl(var(--background)); animation: radar-node-pulse .3s ease-out; }
@@ -149,9 +150,8 @@ button:focus-visible, a:focus-visible { outline: 2px solid hsl(var(--primary)); 
 .tag { display: inline-flex; align-items: center; padding: 3px 8px; border: 1px solid hsl(var(--border)); color: hsl(var(--muted-foreground)); font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.6; }
 .card-action { color: hsl(var(--primary)); font-size: 13px; font-weight: 600; padding-top: 2px; }
 .experience-card { border: 1px solid hsl(var(--border)); background: hsl(var(--card)); padding: 0; }
-.experience-card-current { position: relative; border-color: hsl(var(--primary)); }
-.experience-card-current .experience-title h3 { color: hsl(var(--primary)); }
-.current-badge { position: absolute; top: 14px; right: 14px; border: 1px solid hsl(var(--primary)); color: hsl(var(--primary)); font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.4; padding: 3px 8px; }
+.experience-card-current { position: relative; }
+.current-badge { position: absolute; top: 14px; right: 14px; border: 1px solid hsl(var(--primary)); background: hsl(var(--primary)); color: hsl(var(--background)); font-family: "JetBrains Mono", monospace; font-size: 10px; line-height: 1.4; padding: 3px 8px; }
 .experience-heading { padding: 16px 20px; border-bottom: 1px solid hsl(var(--border)); }
 .experience-title { display: flex; align-items: flex-start; flex-direction: column; gap: 4px; }
 .experience-title h3 { margin: 0; font-weight: 600; font-size: 15px; }
