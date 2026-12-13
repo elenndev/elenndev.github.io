@@ -3,6 +3,7 @@ import SkillCard from "././SkillCard";
 import ExperienceCard from "././ExperienceCard";
 import ProjectCard from "././ProjectCard";
 import ProjectDetail from "././ProjectDetail";
+import ContactLinks from "./ContactLinks";
 import { experiences, type IProject, projects } from "../../data";
 
 interface SectionContentProps {
@@ -74,6 +75,7 @@ const SectionContent = ({ activeSection, navSlot, selectedProject, onSelectedPro
           <h2 id="section-heading" tabIndex={-1}>{section.title}</h2>
         </div>
         <p className="section-description">{section.text}</p>
+        {activeSection === "sobre" && <ContactLinks />}
         {activeSection === "experiencia" && navSlot}
         {activeSection === "projetos" && <div className="section-cards">
           {projects.slice(0, 2).map((project) => <ProjectCard key={project.name} project={project} onClick={() => onSelectedProjectChange(project)} />)}

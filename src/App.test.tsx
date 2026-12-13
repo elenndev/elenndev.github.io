@@ -10,6 +10,13 @@ test("the orbital layout keeps technologies in a separate labeled content region
   expect(within(tools).getByText("TypeScript")).toBeInTheDocument();
   expect(within(tools).getByText("Next.js")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /sobre mim/i })).toBeInTheDocument();
+
+  const content = screen.getByRole("region", { name: "Conteúdo da seção" });
+  expect(within(content).getByRole("link", { name: /email/i })).toHaveAttribute("href", "mailto:elenndev@gmail.com");
+  expect(within(content).getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", "https://www.linkedin.com/in/elen-damares/");
+  expect(within(content).getByRole("link", { name: /github/i })).toHaveAttribute("href", "https://github.com/elenndev");
+  // Os mesmos contatos também aparecem no rodapé.
+  expect(screen.getAllByRole("link", { name: /github/i })).toHaveLength(2);
 });
 
 test("graph navigation exposes the active section and opens keyboard-accessible project details", () => {

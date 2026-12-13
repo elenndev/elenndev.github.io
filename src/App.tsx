@@ -3,6 +3,7 @@ import SectionContent from "./components/ui/SectionContent";
 import GraphNav from "./components/GraphNav";
 import ThemeToggle from "./components/ThemeToggle";
 import ScrollTopBottomButton from "./components/ScrollTopBottomButton";
+import ContactLinks from "./components/ui/ContactLinks";
 import { projects, type IProject } from "./data";
 
 const sections = ["sobre", "experiencia", "projetos"];
@@ -174,6 +175,10 @@ export const App = () => {
           </section>
         </div>
       </div>
+      <footer className="workspace-footer">
+        <span className="footer-label">Contato</span>
+        <ContactLinks />
+      </footer>
       <ScrollTopBottomButton />
     </main>
   );
