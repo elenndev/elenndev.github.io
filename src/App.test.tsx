@@ -13,7 +13,7 @@ test("the orbital layout keeps technologies in a separate labeled content region
 
   const content = screen.getByRole("region", { name: "Conteúdo da seção" });
   expect(within(content).getByRole("link", { name: /email/i })).toHaveAttribute("href", "mailto:elenndev@gmail.com");
-  expect(within(content).getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", "https://www.linkedin.com/in/elen-damares/");
+  expect(within(content).getByRole("link", { name: /linkedin/i })).toHaveAttribute("href", "www.linkedin.com/in/elen-oliveira-santos");
   expect(within(content).getByRole("link", { name: /github/i })).toHaveAttribute("href", "https://github.com/elenndev");
   // Os mesmos contatos também aparecem no rodapé.
   expect(screen.getAllByRole("link", { name: /github/i })).toHaveLength(2);
